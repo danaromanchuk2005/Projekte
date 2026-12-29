@@ -1,0 +1,48 @@
+// 3D Scroll
+
+let zSpacing = -1000, /* розсташування по осі z*/
+lastPos = zSpacing / 5, /* анімація при загрузці кадрів */
+$frames = document.getElementsByClassName('frame'), /* $-головний батьківський елемент */
+frames = Array.from($frames), /* задаємо змінну frame і всі його елементи перетворим в масив */
+zVals = [] /* змінна масив, пізніше наповним його значеннями по осі z */
+
+window.onscroll = function() {
+
+let top = document.documentElement.scrollTop, /* відстань зверху і знизу екрана до поточної позиції */
+delta = lastPos - top /* вираховує останню позицію scrolltop */
+
+lastPos = top /* оновлюємо останню позицію */
+
+frames.forEach(function(n, i) { /* масив з параметром n-поточний
+оброблювальний елемент, i-індекс поточного елемента. 
+Скролим і проходимось по всім фреймам */
+zVals.push((i * zSpacing) + zSpacing) /* додаємо поточне значення і простір до першого кадру */
+zVals[i] += delta * -5.5 /* прцюємо з кожним елементом по індексу і додаємо delta *-5.5 (швидкість пролистування)*/
+let frame = frames[i], /* оприділяєм змінні за допомогою оновлень */
+transform = `translateZ(${zVals[i]}px)`,
+opacity = zVals[i] < Math.abs(zSpacing) / 1.8 ? 1 : 0  /* якщо кожен фрейм менше ніж zSpacing тоді раніше буде викор. opacity */
+frame.setAttribute('style', `transform: ${transform}; opacity: ${opacity}`)
+/* задаєм атрибути */
+})
+
+}
+
+window.scrollTo(0, 1) /* на 1 піксель скролить документ */
+
+// Audio
+
+let soundButton = document.querySelector('.soundbutton'),
+audio = document.querySelector('.audio')
+
+soundButton.addEventListener('click', e => {
+soundButton.classList.toggle('paused')
+audio.paused ? audio.play() : audio.pause()
+})
+
+window.onfocus = function() {
+soundButton.classList.contains('paused') ? audio.pause() : audio.play()
+}
+
+window.onblur = function() {
+audio.pause()
+}
