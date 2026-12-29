@@ -1,0 +1,36 @@
+const sliderMain = new Swiper('.slider_main', { /* задаємо перший слайдер */
+freeMode: true, /* листаєм слайдер без прив'зки */
+centeredSlides: true, /* центральний слайд */
+mousewheel: true, /* при скролі мишею перелистуються слайди */
+parallax: true,
+breakpoints: { /* від 0 2.5 слайда */
+0: {
+slidesPerView: 2.5,
+spaceBetween: 20 /* розташування між слайдами */
+},
+680: { /* від 0 до 680 будуть приміняти такі значення */
+slidesPerView: 3.5, 
+spaceBetween: 60 
+}
+}
+})
+const sliderBg = new Swiper('.slider_bg', { /* задаємо другий слайдер */
+centeredSlides: true,
+parallax: true,
+spaceBetween: 60,
+slidesPerView: 3.5
+})
+sliderMain.controller.control = sliderBg /* зв'язуємо два слайдера */
+
+document.querySelectorAll('.slider__item').forEach(item => {
+item.addEventListener('click', event => {
+item.classList.toggle('opened') /* додаємо клас, коли клікаєм відкривається клікаєм закривається */
+})
+})
+
+let desc = document.querySelector('.description') /* змінна */
+sliderMain.on('slideChange', e => { 
+sliderMain.activeIndex > 0 ? desc.classList.add('hidden') : desc.classList.remove('hidden')
+})
+
+/* при зміні слайдер main, якщо більше 0 то додаєм клас якщо ні то забираєм */
